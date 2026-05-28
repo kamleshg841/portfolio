@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Kamlesh Goyal — Economics of Education · Public Policy · Human Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════════════════════════════════════
+       RESET & BASE
+       ═══════════════════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-glow: rgba(212, 175, 55, 0.2);
+      --gold-dim: rgba(212, 175, 55, 0.08);
+      --gold-subtle: rgba(212, 175, 55, 0.05);
+      --blue: #3B82F6;
+      --blue-dim: rgba(59, 130, 246, 0.1);
+      --slate-900: #0F172A;
+      --slate-800: #1E293B;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-400: #94A3B8;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-50: #F8FAFC;
+      --bg-primary: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #243044;
+      --bg-elevated: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-accent: rgba(212, 175, 55, 0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      font-size: 14px;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    a { color: var(--blue); text-decoration: none; transition: color 0.2s; }
+    a:hover { color: var(--gold); text-decoration: underline; }
+
+    ::selection { background: var(--gold); color: var(--slate-900); }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--slate-900); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* Subtle Noise Texture */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       NAVIGATION
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      height: 64px;
+    }
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-brand:hover { text-decoration: none; color: var(--gold); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-link {
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .nav-link:hover {
+      color: var(--gold);
+      background: var(--gold-dim);
+      text-decoration: none;
+    }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-900);
+      background: var(--gold);
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      margin-left: 12px;
+    }
+    .nav-cta:hover {
+      background: #e6c349;
+      text-decoration: none;
+      color: var(--slate-900);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--gold-glow);
+    }
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      padding: 8px;
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mobile-toggle { display: flex; }
+      .nav-links.active {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(16px);
+        padding: 16px;
+        border-bottom: 1px solid var(--border);
+        gap: 4px;
+      }
+      .nav-links.active .nav-link, .nav-links.active .nav-cta { width: 100%; justify-content: center; margin-left: 0; margin-top: 8px; }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       HERO SECTION
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      padding: 140px 24px 60px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -100px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+      }
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border: 1px solid var(--border-accent);
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      background: var(--gold-dim);
+      margin-bottom: 16px;
+    }
+    .hero-tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1.1;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+    .hero-name-accent { color: var(--gold); font-style: italic; }
+    .hero-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--slate-300);
+      margin-bottom: 6px;
+    }
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+    @media (max-width: 820px) { .hero-subtitle { margin-left: auto; margin-right: auto; } }
+    
+    .hero-areas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 820px) { .hero-areas { justify-content: center; } }
+    .area-tag {
+      padding: 4px 12px;
+      border: 1px solid var(--slate-700);
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-300);
+      background: var(--slate-800);
+    }
+    .area-tag-accent {
+      border-color: var(--border-accent);
+      color: var(--gold);
+      background: var(--gold-dim);
+    }
+    .hero-contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      font-size: 13px;
+    }
+    @media (max-width: 820px) { .hero-contact-row { justify-content: center; } }
+    .hero-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-secondary);
+    }
+    .hero-contact-item a { color: var(--blue); }
+    .hero-contact-item .icon { width: 14px; height: 14px; flex-shrink: 0; color: var(--text-muted); }
+
+    .hero-photo-col { display: flex; justify-content: center; align-items: center; }
+    .hero-photo-frame {
+      position: relative;
+      width: 260px; height: 320px;
+    }
+    .hero-photo-frame::before {
+      content: '';
+      position: absolute;
+      top: -6px; left: -6px; right: -6px; bottom: -6px;
+      border: 2px solid var(--gold);
+      border-radius: 8px;
+      opacity: 0.5;
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px; right: -10px; bottom: -10px;
+      border: 1px solid var(--slate-700);
+      border-radius: 8px;
+      z-index: -1;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      filter: grayscale(100%) contrast(1.1);
+      transition: filter 0.6s ease;
+    }
+    .hero-photo-frame:hover .hero-photo { filter: grayscale(0%) contrast(1.0); }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       STATS BAR
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .stats-bar {
+      border-bottom: 1px solid var(--border);
+      background: var(--slate-800);
+    }
+    .stats-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .stat-item {
+      padding: 20px 16px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 9px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+    @media (max-width: 640px) {
+      .stats-bar-inner { grid-template-columns: repeat(3, 1fr); }
+      .stat-item:nth-child(3) { border-right: none; }
+      .stat-item:nth-child(4), .stat-item:nth-child(5) { border-top: 1px solid var(--border); }
+      .stat-item:nth-child(4) { border-right: 1px solid var(--border); }
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SECTION COMMON
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .section {
+      padding: 48px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-inner { max-width: 1280px; margin: 0 auto; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--gold);
+      line-height: 1;
+      opacity: 0.5;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-accent), transparent);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       EMPLOYMENT
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .exp-grid { display: flex; flex-direction: column; gap: 12px; }
+    .exp-card {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      padding: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+    .exp-card:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+    @media (max-width: 640px) { .exp-card { grid-template-columns: 1fr; gap: 8px; } }
+    .exp-period-col {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: var(--gold);
+      line-height: 1.2;
+      padding-top: 2px;
+    }
+    .exp-period-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .exp-role { font-size: 15px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .exp-org { font-size: 13px; font-weight: 500; color: var(--slate-300); margin-top: 2px; }
+    .exp-detail { font-size: 12px; color: var(--text-muted); margin-top: 8px; line-height: 1.5; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+    .exp-tag {
+      padding: 2px 8px; border-radius: 3px; font-size: 9px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       EDUCATION
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .edu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 768px) { .edu-grid { grid-template-columns: 1fr; } }
+    .edu-card {
+      padding: 20px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .edu-card:hover { border-color: var(--border-accent); }
+    .edu-degree { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .edu-institution { font-size: 12px; font-weight: 500; color: var(--slate-300); margin-top: 2px; }
+    .edu-year { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); margin-top: 6px; }
+    .edu-dissertation { font-size: 11px; color: var(--text-muted); margin-top: 6px; line-height: 1.5; font-style: italic; }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       TEACHING
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .teach-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 768px) { .teach-grid { grid-template-columns: 1fr; } }
+    .teach-card {
+      padding: 20px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .teach-card:hover { border-color: var(--border-accent); }
+    .teach-org {
+      font-size: 11px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .teach-period { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+    .teach-courses { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .teach-course {
+      font-size: 12px; color: var(--text-secondary); padding-left: 12px;
+      border-left: 2px solid var(--gold-dim); line-height: 1.4;
+    }
+    .teach-course-type { font-size: 10px; color: var(--text-muted); text-transform: uppercase; }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       PUBLICATIONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .pub-category { margin-bottom: 24px; }
+    .pub-category-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px; font-weight: 600; color: var(--text-primary);
+      margin-bottom: 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border-accent);
+    }
+    .pub-list { display: flex; flex-direction: column; gap: 8px; }
+    .pub-item {
+      display: grid; grid-template-columns: 56px 1fr auto; gap: 16px;
+      padding: 14px 16px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; transition: all 0.2s; align-items: start;
+    }
+    .pub-item:hover { border-color: var(--border-accent); background: var(--bg-card-hover); }
+    @media (max-width: 640px) { .pub-item { grid-template-columns: 1fr; gap: 6px; } }
+    .pub-year { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); line-height: 1; }
+    .pub-content { min-width: 0; }
+    .pub-title-text { font-size: 13px; font-weight: 600; color: var(--text-primary); line-height: 1.4; }
+    .pub-authors { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+    .pub-venue { font-size: 11px; color: var(--slate-300); margin-top: 3px; font-style: italic; }
+    .pub-type-badge {
+      padding: 3px 10px; border-radius: 3px; font-size: 9px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+    }
+    .pub-type-journal { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.2); }
+    .pub-type-book { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(212,175,55,0.2); }
+    .pub-type-media { background: rgba(255,255,255,0.05); color: var(--slate-400); border: 1px solid var(--border); }
+    .pub-type-conf { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(59,130,246,0.15); }
+    .pub-type-wp { background: rgba(148,163,184,0.1); color: var(--slate-400); border: 1px solid rgba(148,163,184,0.2); }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       AWARDS
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .awards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .awards-grid { grid-template-columns: 1fr; } }
+    .award-card {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 18px; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; transition: all 0.2s;
+    }
+    .award-card:hover { border-color: var(--border-accent); }
+    .award-icon {
+      width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; background: var(--gold-dim); border: 1px solid rgba(212,175,55,0.2); flex-shrink: 0;
+    }
+    .award-year { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold); }
+    .award-name { font-size: 13px; font-weight: 700; color: var(--text-primary); line-height: 1.3; }
+    .award-org { font-size: 11px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       ACCORDION (PRESENTATIONS & WORKSHOPS)
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .accordion { display: flex; flex-direction: column; gap: 8px; }
+    .accordion-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 6px; overflow: hidden; transition: border-color 0.2s;
+    }
+    .accordion-item.active { border-color: var(--border-accent); }
+    .accordion-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; cursor: pointer; user-select: none; transition: background 0.2s;
+    }
+    .accordion-header:hover { background: var(--bg-card-hover); }
+    .accordion-header-left { display: flex; align-items: center; gap: 12px; }
+    .accordion-count { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); }
+    .accordion-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .accordion-arrow {
+      width: 16px; height: 16px; color: var(--text-muted); transition: transform 0.3s;
+    }
+    .accordion-item.active .accordion-arrow { transform: rotate(180deg); }
+    .accordion-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+    .accordion-item.active .accordion-body { max-height: 3000px; transition: max-height 0.5s ease-in; }
+    .accordion-content { padding: 0 20px 16px; font-size: 12px; line-height: 1.6; color: var(--text-secondary); }
+    .pres-item { padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .pres-item:last-child { border-bottom: none; }
+    .pres-title { font-weight: 600; color: var(--text-primary); }
+    .pres-venue { color: var(--text-muted); font-size: 11px; margin-top: 2px; }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       SKILLS & MEMBERSHIPS
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 640px) { .skills-grid { grid-template-columns: 1fr; } }
+    .skill-category {
+      padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px;
+    }
+    .skill-cat-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .skill-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-badge {
+      padding: 5px 12px; border-radius: 4px; font-size: 11px; font-weight: 500;
+      background: var(--slate-800); border: 1px solid var(--slate-700); color: var(--slate-300);
+    }
+    .skill-badge-accent { border-color: var(--border-accent); color: var(--gold); background: var(--gold-dim); }
+    .lang-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .lang-item:last-child { border-bottom: none; }
+    .lang-name { font-weight: 600; color: var(--text-primary); }
+    .lang-level {
+      font-size: 10px; padding: 2px 10px; border-radius: 3px;
+      background: var(--blue-dim); color: var(--blue); font-weight: 600;
+    }
+    .membership-list { display: flex; flex-direction: column; gap: 8px; }
+    .membership-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+    .membership-role {
+      font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gold); background: var(--gold-dim); padding: 2px 8px; border-radius: 3px;
+      white-space: nowrap; flex-shrink: 0; margin-top: 2px;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       CTA SECTION
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .cta-section {
+      padding: 80px 24px; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--slate-900) 0%, var(--slate-800) 100%);
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 600px; background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+      pointer-events: none; opacity: 0.2;
+    }
+    .cta-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 48px); color: var(--text-primary); margin-bottom: 12px; position: relative;
+    }
+    .cta-subtitle { font-size: 15px; color: var(--text-muted); margin-bottom: 32px; position: relative; }
+    .cta-buttons { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; position: relative; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 28px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+      border-radius: 4px; border: none; cursor: pointer; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-primary { background: var(--gold); color: var(--slate-900); }
+    .btn-primary:hover { background: #e6c349; text-decoration: none; color: var(--slate-900); transform: translateY(-1px); box-shadow: 0 4px 20px var(--gold-glow); }
+    .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--slate-600); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); text-decoration: none; }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .footer { padding: 24px; border-top: 1px solid var(--border); text-align: center; }
+    .footer-text { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .footer-text a { color: var(--gold); }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       ANIMATIONS
+       ═══════════════════════════════════════════════════════════════════════════ */
+    .reveal {
+      opacity: 0; transform: translateY(16px);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       PRINT STYLES
+       ═══════════════════════════════════════════════════════════════════════════ */
+    @media print {
+      .nav, .cta-section, .footer, .mobile-toggle { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      body::before { display: none !important; }
+      .hero { padding-top: 20px !important; }
+      .hero::before, .hero::after { display: none !important; }
+      .section { padding: 20px 0 !important; border-bottom: 1px solid #ddd !important; }
+      .exp-card, .edu-card, .teach-card, .pub-item, .award-card, .skill-category {
+        background: #fff !important; border-color: #ddd !important; color: #000 !important;
+      }
+      .stat-value, .exp-period-col, .edu-year, .pub-year, .award-year, .section-num { color: #8B6914 !important; }
+      .exp-role, .edu-degree, .pub-title-text, .award-name, .accordion-label, .section-title { color: #000 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVIGATION ═══ -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#" class="nav-brand font-serif">Dr. Kamlesh Goyal</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#employment" class="nav-link">Employment</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#teaching" class="nav-link">Teaching</a>
+        <a href="#publications" class="nav-link">Publications</a>
+        <a href="#awards" class="nav-link">Awards</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <button onclick="window.print()" class="nav-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download CV
+        </button>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag">
+          <span class="hero-tag-dot"></span>
+          Senior Research Associate — Postdoctoral Fellow
+        </div>
+        <h1 class="hero-name font-serif">Kamlesh<br><span class="hero-name-accent">Goyal</span></h1>
+        <p class="hero-title">Tata Institute of Social Sciences, Mumbai · Ph.D. Economics</p>
+        <p class="hero-subtitle">Specializing in Economics of Education, Public Policy, Human Development, and Innovative Financing. Former Consultant at UNDP India.</p>
+        <div class="hero-areas">
+          <span class="area-tag area-tag-accent">Economics of Education</span>
+          <span class="area-tag area-tag-accent">Public Policy</span>
+          <span class="area-tag area-tag-accent">Development Economics</span>
+          <span class="area-tag">Human Development</span>
+          <span class="area-tag">Political Economy</span>
+          <span class="area-tag">Research Methods</span>
+        </div>
+        <div class="hero-contact-row">
+          <span class="hero-contact-item">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <a href="mailto:kamleshg841@gmail.com">kamleshg841@gmail.com</a>
+          </span>
+          <span class="hero-contact-item">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91-9888-234841
+          </span>
+          <span class="hero-contact-item">
+            <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Mumbai, India
+          </span>
+        </div>
+      </div>
+      <div class="hero-photo-col">
+        <div class="hero-photo-frame">
+          <img
+            src="https://i1.rgstatic.net/ii/profile.image/774285324984324-1561615415603_Q512/Kamlesh-Goyal.jpg"
+            alt="Dr. Kamlesh Goyal"
+            class="hero-photo"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--slate-800);border-radius:6px;font-family:Playfair Display,serif;font-size:72px;color:var(--gold);\'>KG</div>';"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS BAR ═══ -->
+  <div class="stats-bar reveal">
+    <div class="stats-bar-inner">
+      <div class="stat-item"><p class="stat-value font-serif">15+</p><p class="stat-label">Publications</p></div>
+      <div class="stat-item"><p class="stat-value font-serif">8+</p><p class="stat-label">Years Research</p></div>
+      <div class="stat-item"><p class="stat-value font-serif">2</p><p class="stat-label">Fellowships</p></div>
+      <div class="stat-item"><p class="stat-value font-serif">10+</p><p class="stat-label">Conference Talks</p></div>
+      <div class="stat-item"><p class="stat-value font-serif">3+</p><p class="stat-label">Years Teaching</p></div>
+    </div>
+  </div>
+
+  <!-- ═══ EMPLOYMENT ═══ -->
+  <section class="section" id="employment">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">01</span><h2 class="section-title font-serif">Employment History</h2><span class="section-line"></span></div>
+      <div class="exp-grid">
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2022<span class="exp-period-sub">—Present</span></div>
+          <div>
+            <p class="exp-role">Senior Research Associate — Postdoctoral Fellow</p>
+            <p class="exp-org">Tata Institute of Social Sciences (TISS), Mumbai</p>
+            <p class="exp-detail">Working on State of Teacher Report 2025 (CETE-TISS) · Estimating Requirements for 21st Century Schooling (NITI Aayog) · Single-Teacher Schools & Rationalization Policy Paper · Innovative Financing in Education (TISS-NORRAG) · Student Financing Resource Database (NORRAG)</p>
+            <div class="exp-tags"><span class="exp-tag">CETE</span><span class="exp-tag">NITI Aayog</span><span class="exp-tag">NORRAG</span><span class="exp-tag">Policy</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2020<span class="exp-period-sub">–2022</span></div>
+          <div>
+            <p class="exp-role">Consultant</p>
+            <p class="exp-org">United Nations Development Programme (UNDP), India</p>
+            <p class="exp-detail">Worked on localization and implementation of Sustainable Development Goals (SDGs) across India. 15 months of intensive policy and field engagement.</p>
+            <div class="exp-tags"><span class="exp-tag">UNDP</span><span class="exp-tag">SDGs</span><span class="exp-tag">Localization</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2019<span class="exp-period-sub">–2025</span></div>
+          <div>
+            <p class="exp-role">Research Associate (Collaborator & Part Time)</p>
+            <p class="exp-org">Jindal Centre for the Global South, O.P. Jindal University, Sonipat</p>
+            <p class="exp-detail">Contributing to Global South Studies Research Journal.</p>
+            <div class="exp-tags"><span class="exp-tag">Global South</span><span class="exp-tag">Research Journal</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2016<span class="exp-period-sub">–2020</span></div>
+          <div>
+            <p class="exp-role">Research Scholar</p>
+            <p class="exp-org">Department of Economics, Punjabi University, India</p>
+            <p class="exp-detail">4 years 6 months of doctoral research on Globalization and Human Development, Sectoral Transition of the Indian Economy.</p>
+            <div class="exp-tags"><span class="exp-tag">Ph.D.</span><span class="exp-tag">Globalization</span><span class="exp-tag">Human Development</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2019<span class="exp-period-sub">· 6 Mo</span></div>
+          <div>
+            <p class="exp-role">IBSA Visiting Fellow</p>
+            <p class="exp-org">RIS, Ministry of External Affairs, Government of India, New Delhi</p>
+            <p class="exp-detail">Trilateral Cooperation in Healthcare Sector among IBSA countries (India, Brazil, South Africa).</p>
+            <div class="exp-tags"><span class="exp-tag">IBSA</span><span class="exp-tag">MEA</span><span class="exp-tag">Healthcare</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2018<span class="exp-period-sub">· 3 Mo</span></div>
+          <div>
+            <p class="exp-role">K.N. Raj Fellow</p>
+            <p class="exp-org">Centre for Development Studies, JNU, Thiruvananthapuram, Kerala</p>
+            <p class="exp-detail">Human Development: An Empirical Exploration.</p>
+            <div class="exp-tags"><span class="exp-tag">K.N. Raj</span><span class="exp-tag">CDS</span><span class="exp-tag">JNU</span></div>
+          </div>
+        </div>
+        <div class="exp-card reveal">
+          <div class="exp-period-col">2017<span class="exp-period-sub">· 3.5 Mo</span></div>
+          <div>
+            <p class="exp-role">Field Investigator</p>
+            <p class="exp-org">Department of Economics, Punjabi University, India</p>
+            <p class="exp-detail">Economic, Social and Political Participation of Women Labourers in Rural Punjab.</p>
+            <div class="exp-tags"><span class="exp-tag">Field Work</span><span class="exp-tag">Gender</span><span class="exp-tag">Rural Punjab</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ EDUCATION ═══ -->
+  <section class="section" id="education">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">02</span><h2 class="section-title font-serif">Education</h2><span class="section-line"></span></div>
+      <div class="edu-grid">
+        <div class="edu-card reveal">
+          <p class="edu-degree">Ph.D. in Economics</p>
+          <p class="edu-institution">Department of Economics, Punjabi University</p>
+          <p class="edu-year font-serif">2016 — 2020</p>
+          <p class="edu-dissertation">"Political Economy of Globalization and Human Development in India"</p>
+        </div>
+        <div class="edu-card reveal">
+          <p class="edu-degree">M.Phil. in Economics</p>
+          <p class="edu-institution">Department of Economics, Punjabi University</p>
+          <p class="edu-year font-serif">2014 — 2016</p>
+          <p class="edu-dissertation">"Globalization and its Impact on Transforming India's Economy"</p>
+        </div>
+        <div class="edu-card reveal">
+          <p class="edu-degree">M.A. in Business Economics</p>
+          <p class="edu-institution">Department of Economics, Punjabi University</p>
+          <p class="edu-year font-serif">2012 — 2014</p>
+          <p class="edu-dissertation">"India in the Process of Globalization"</p>
+        </div>
+        <div class="edu-card reveal">
+          <p class="edu-degree">B.A. (Economics, Political Science)</p>
+          <p class="edu-institution">Public College Samana, Punjabi University</p>
+          <p class="edu-year font-serif">2009 — 2012</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TEACHING ═══ -->
+  <section class="section" id="teaching">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">03</span><h2 class="section-title font-serif">Teaching Experience</h2><span class="section-line"></span></div>
+      <div class="teach-grid">
+        <div class="teach-card reveal">
+          <p class="teach-org">TISS — School of Education</p>
+          <p class="teach-period">2022 — Present</p>
+          <div class="teach-courses">
+            <div class="teach-course">Education Policy, Institutions and Practices <span class="teach-course-type">· PG (Unit)</span></div>
+            <div class="teach-course">Economics of Education and Financing <span class="teach-course-type">· PG</span></div>
+            <div class="teach-course">Research and Project Management <span class="teach-course-type">· PG (Unit)</span></div>
+            <div class="teach-course">Quantitative and Qualitative Research Methods <span class="teach-course-type">· PG</span></div>
+          </div>
+        </div>
+        <div class="teach-card reveal">
+          <p class="teach-org">IJNGP — Mumbai</p>
+          <p class="teach-period">2024 — Present</p>
+          <div class="teach-courses">
+            <div class="teach-course">Quantitative and Qualitative Research Methods <span class="teach-course-type">· 15hrs/semester</span></div>
+          </div>
+        </div>
+        <div class="teach-card reveal">
+          <p class="teach-org">Punjabi University</p>
+          <p class="teach-period">2017 — 2020</p>
+          <div class="teach-courses">
+            <div class="teach-course">Macroeconomics <span class="teach-course-type">· UG (Full Unit)</span></div>
+            <div class="teach-course">Economics of Labour <span class="teach-course-type">· PG (Full Unit)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PUBLICATIONS ═══ -->
+  <section class="section" id="publications">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">04</span><h2 class="section-title font-serif">Research Publications</h2><span class="section-line"></span></div>
+      
+      <div class="pub-category reveal">
+        <p class="pub-category-title font-serif">Peer-Reviewed Journal Articles</p>
+        <div class="pub-list">
+          <div class="pub-item"><span class="pub-year font-serif">2025</span><div class="pub-content"><p class="pub-title-text">Quality and Equity in Preservice Teacher Education in India: Analysis of Teacher Eligibility Test (TET) Data from One State</p><p class="pub-authors">Sarangapani, P., Goyal, K., Ramchand, M. & Bawane, J.</p><p class="pub-venue">International Journal of Education Development, 119</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2024</span><div class="pub-content"><p class="pub-title-text">The Right Teacher for Every Child: State of Teachers, Teaching and Teacher Education Report 2023</p><p class="pub-authors">Sarangapani, P., Bawane, J., Goyal, K. & Ramchand, M.</p><p class="pub-venue">CETE, Tata Institute of Social Sciences, Mumbai</p></div><span class="pub-type-badge pub-type-wp">Report</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2024</span><div class="pub-content"><p class="pub-title-text">Public and Private Sector Contract Teachers in India: An Analytical Research Paper</p><p class="pub-authors">Sarangapani, P., Rathish, A., Arpitha J.K., Desai, A., Goyal, K., et al.</p><p class="pub-venue">UNESCO — Teacher Task Force</p></div><span class="pub-type-badge pub-type-conf">UNESCO</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2024</span><div class="pub-content"><p class="pub-title-text">Teachers in India: A Snapshot from the Periodic Labour Force Survey — Background Paper 2</p><p class="pub-authors">Sarangapani, P., Goyal, K., Ramchand, M. & Bawane, J.</p><p class="pub-venue">CETE, TISS</p></div><span class="pub-type-badge pub-type-wp">Working Paper</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2024</span><div class="pub-content"><p class="pub-title-text">Teachers in India in 2021-22: The Picture from UDISE+ — Background Paper 1</p><p class="pub-authors">Sarangapani, P., Goyal, K., Ramchand, M. & Bawane, J.</p><p class="pub-venue">CETE, TISS</p></div><span class="pub-type-badge pub-type-wp">Working Paper</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2023</span><div class="pub-content"><p class="pub-title-text">Political Economy of Globalization and Human Development: Experience from South-Asian Countries</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">In Political Economy of Development in the Global South Post-Covid19 Pandemic, Springer Nature</p></div><span class="pub-type-badge pub-type-book">Book Chapter</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2020</span><div class="pub-content"><p class="pub-title-text">Importance of Traditional Medicine in Healthcare Cooperation among IBSA Countries</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Deepening Cooperation in IBSA, RIS, New Delhi, 47-60</p></div><span class="pub-type-badge pub-type-book">Book Chapter</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2020</span><div class="pub-content"><p class="pub-title-text">Structural Change and Growth of Manufacturing Industries in Punjab: Post-Reforms Analysis</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Indian Journal of Economics and Development, 16(3), 389-396</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2020</span><div class="pub-content"><p class="pub-title-text">How Well is Punjab Progressing in Human Development? District-wise Analysis</p><p class="pub-authors">Goyal, K. & Singh, K.</p><p class="pub-venue">Journal of Sikh and Punjab Studies, 27(1), 117-128</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2019</span><div class="pub-content"><p class="pub-title-text">Employment Status of Women in Rural Punjab: Dwindling Trends</p><p class="pub-authors">Singh, K. & Goyal, K.</p><p class="pub-venue">Economic Affairs, 64(2), 281-290</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2018</span><div class="pub-content"><p class="pub-title-text">Impact of Globalization on Transforming India's Economy: A Post Reforms Analysis</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Indian Journal of Economics and Development, 14(1a), 234-240</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2017</span><div class="pub-content"><p class="pub-title-text">Globalization and its Impact on Informal Sector in India</p><p class="pub-authors">Goyal, K. & Singh, K.</p><p class="pub-venue">Man & Development, 40(3), 67-82</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2016</span><div class="pub-content"><p class="pub-title-text">India in the Process of Globalization</p><p class="pub-authors">Goyal, K. & Singh, K.</p><p class="pub-venue">Political Economy Journal of India, 25(3 and 4), 69-73</p></div><span class="pub-type-badge pub-type-journal">Journal</span></div>
+        </div>
+      </div>
+
+      <div class="pub-category reveal">
+        <p class="pub-category-title font-serif">Forthcoming / Under Review</p>
+        <div class="pub-list">
+          <div class="pub-item"><span class="pub-year font-serif">Forth</span><div class="pub-content"><p class="pub-title-text">A Pathway to Opportunity or a Trap of Debt? A Systematic Literature Review of Student Loans for Higher Education in South Asia</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Higher Education (Under Review)</p></div><span class="pub-type-badge pub-type-journal">Under Review</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">Forth</span><div class="pub-content"><p class="pub-title-text">Quality Education India — Development Impact Bond: A Summative Case Study of Innovative Finance for Education</p><p class="pub-authors">Nandi, E., Mehendale, A., Goyal, K.</p><p class="pub-venue">NORRAG, Graduate Institute Geneva (Under Review)</p></div><span class="pub-type-badge pub-type-wp">Under Review</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2025</span><div class="pub-content"><p class="pub-title-text">Estimations of Education Financial Gaps for Achieving SDG 4 by 2030: A Review</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Working Paper-1, CETE, TISS</p></div><span class="pub-type-badge pub-type-wp">Working Paper</span></div>
+        </div>
+      </div>
+
+      <div class="pub-category reveal">
+        <p class="pub-category-title font-serif">Books / Edited Books</p>
+        <div class="pub-list">
+          <div class="pub-item"><span class="pub-year font-serif">2021</span><div class="pub-content"><p class="pub-title-text">Azadi: Supne Ton Sach Takk (in Punjabi)</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Sapta Sindhu Publications · ISBN: 978-81-954426-2-1 · Collection of lectures and articles on gender sensitisation in HEIs</p></div><span class="pub-type-badge pub-type-book">Book</span></div>
+        </div>
+      </div>
+
+      <div class="pub-category reveal">
+        <p class="pub-category-title font-serif">Media / Popular Press</p>
+        <div class="pub-list">
+          <div class="pub-item"><span class="pub-year font-serif">2024</span><div class="pub-content"><p class="pub-title-text">A Ruling That Gives Primary School Teaching a New Slate</p><p class="pub-authors">Sarangapani, P., Goyal, K., Ramchand, M. & Bawane, J.</p><p class="pub-venue">The Hindu, p.6, 19/02/2024</p></div><span class="pub-type-badge pub-type-media">Media</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2020</span><div class="pub-content"><p class="pub-title-text">"Fight to the End with Modi": Punjab's Farmers Head to Delhi to Protest Farm Laws</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">The Caravan, 27 November 2020</p></div><span class="pub-type-badge pub-type-media">Media</span></div>
+          <div class="pub-item"><span class="pub-year font-serif">2019</span><div class="pub-content"><p class="pub-title-text">Punjab oh Punjab Nahi Reha (Punjabi)</p><p class="pub-authors">Goyal, K.</p><p class="pub-venue">Daily Desh Sewak, 9 September 2019</p></div><span class="pub-type-badge pub-type-media">Media</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ AWARDS ═══ -->
+  <section class="section" id="awards">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">05</span><h2 class="section-title font-serif">Awards & Fellowships</h2><span class="section-line"></span></div>
+      <div class="awards-grid">
+        <div class="award-card reveal">
+          <div class="award-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+          </div>
+          <div>
+            <p class="award-year font-serif">2018</p>
+            <p class="award-name">K.N. Raj Fellowship</p>
+            <p class="award-org">Centre for Development Studies, Jawaharlal Nehru University, Kerala</p>
+          </div>
+        </div>
+        <div class="award-card reveal">
+          <div class="award-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <p class="award-year font-serif">2019</p>
+            <p class="award-name">IBSA Fellowship</p>
+            <p class="award-org">RIS, Ministry of External Affairs, Govt. of India · India-Brazil-South Africa Dialogue Forum</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PRESENTATIONS & WORKSHOPS ═══ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">06</span><h2 class="section-title font-serif">Presentations & Workshops</h2><span class="section-line"></span></div>
+      <div class="accordion">
+        <div class="accordion-item active reveal">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="accordion-header-left"><span class="accordion-count font-serif">12</span><span class="accordion-label">Conference Presentations & Talks</span></div>
+            <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <div class="pres-item"><p class="pres-title">A Pathway to Opportunity or a Trap of Debt? Student Financing for Higher Education in South Asia</p><p class="pres-venue">15th Annual CESI Conference, Miranda House, University of Delhi · Dec 2025</p></div>
+              <div class="pres-item"><p class="pres-title">Networks, Framing, and Institutions in Global Education Sector: Education Outcomes Fund in Ghana and Sierra Leone</p><p class="pres-venue">69th Annual CIES Meeting, Chicago · Mar 2025 (with Nandi, E.)</p></div>
+              <div class="pres-item"><p class="pres-title">Innovative Financing for Education: Exploring the Education Outcomes Fund Model</p><p class="pres-venue">14th CESI Conference, Panjab University, Chandigarh · Nov 2024</p></div>
+              <div class="pres-item"><p class="pres-title">Tracing Human Wellbeing in the Discourse of Development</p><p class="pres-venue">20th HDCA Conference, Kolkata · Sep 2024</p></div>
+              <div class="pres-item"><p class="pres-title">Challenges with Higher Education Financing</p><p class="pres-venue">CIES Annual Conference, Miami, Florida, USA · Mar 2024</p></div>
+              <div class="pres-item"><p class="pres-title">Estimations of Financial Gaps for Achieving SDG 4 by 2030</p><p class="pres-venue">13th CESI Conference, Tezpur University, Assam · Dec 2023</p></div>
+              <div class="pres-item"><p class="pres-title">Student Financing for Higher Education in South Asia: A Systematic Literature Review</p><p class="pres-venue">Education, Development & Policy Research Group, CETE-TISS · Aug 2023</p></div>
+              <div class="pres-item"><p class="pres-title">Right Data for Right Decision Making</p><p class="pres-venue">Induction Workshop of NIPUN Professionals, Bhopal · Jul 2023</p></div>
+              <div class="pres-item"><p class="pres-title">Globalization and Human Development: Experience from South-Asian Countries</p><p class="pres-venue">Intl. Conference, Punjabi University, Patiala · Jun 2020</p></div>
+              <div class="pres-item"><p class="pres-title">Health Sector Cooperation in IBSA Countries</p><p class="pres-venue">6th IBSA Academic Forum, Kochi, Kerala · May 2019</p></div>
+              <div class="pres-item"><p class="pres-title">Impact of Globalization on Informal Sector in India</p><p class="pres-venue">59th ISLE Annual Conference, GIFT · Dec 2019</p></div>
+              <div class="pres-item"><p class="pres-title">Human Development in Punjab: An Empirical Exploration</p><p class="pres-venue">Seminar at CDS, Kerala · Dec 2018</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item reveal">
+          <div class="accordion-header" onclick="toggleAccordion(this)">
+            <div class="accordion-header-left"><span class="accordion-count font-serif">10</span><span class="accordion-label">Research Workshops & Training</span></div>
+            <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="accordion-body">
+            <div class="accordion-content">
+              <div class="pres-item"><p class="pres-title">Invited Guest Lecture on 'AI for Academic Writing and Publishing'</p><p class="pres-venue">2-day workshop, Mumbai University · Sep 2025</p></div>
+              <div class="pres-item"><p class="pres-title">Organized Symposium on 'Innovative Financing for Education'</p><p class="pres-venue">CETE-TISS with NORRAG, Graduate Institute Geneva · Nov 2025</p></div>
+              <div class="pres-item"><p class="pres-title">Presented 'Student Financing for Higher Education in South Asia'</p><p class="pres-venue">CGHE Student Funding Workshop, UCL, London · Jan 2024</p></div>
+              <div class="pres-item"><p class="pres-title">Co-organized Doctoral Workshop on 'Education Policy Approaches and Methodologies'</p><p class="pres-venue">CETE-TISS · May 2024</p></div>
+              <div class="pres-item"><p class="pres-title">GCP and ICMR Guidelines 2017 Workshop</p><p class="pres-venue">Seth GSMC & KEM Hospital with TISS · Oct 2023</p></div>
+              <div class="pres-item"><p class="pres-title">Hands-on Trainings: SPSS, Reference Management, Google Suite</p><p class="pres-venue">CETE-TISS · Multiple sessions</p></div>
+              <div class="pres-item"><p class="pres-title">Co-organized Doctoral Workshop on 'Education Policy and Practices'</p><p class="pres-venue">CETE-TISS · Apr 2023</p></div>
+              <div class="pres-item"><p class="pres-title">Participated & Coordinated RACHNA Residential Winter School</p><p class="pres-venue">CETE-TISS · 2022, 2023, 2024</p></div>
+              <div class="pres-item"><p class="pres-title">RIS-EXIM Bank Summer School on International Trade</p><p class="pres-venue">RIS, New Delhi · Jun 2018</p></div>
+              <div class="pres-item"><p class="pres-title">Research Software and Analytics WORSA 2017</p><p class="pres-venue">Chandigarh University · Dec 2017</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SKILLS & MEMBERSHIPS ═══ -->
+  <section class="section" id="skills">
+    <div class="section-inner">
+      <div class="section-header reveal"><span class="section-num font-serif">07</span><h2 class="section-title font-serif">Skills & Memberships</h2><span class="section-line"></span></div>
+      <div class="skills-grid">
+        <div class="skill-category reveal">
+          <p class="skill-cat-title font-serif">Computational Tools</p>
+          <div class="skill-badges">
+            <span class="skill-badge skill-badge-accent">MAX-QDA</span>
+            <span class="skill-badge skill-badge-accent">SPSS</span>
+            <span class="skill-badge skill-badge-accent">STATA</span>
+            <span class="skill-badge skill-badge-accent">Zotero</span>
+            <span class="skill-badge">Spectrum (Population Projection)</span>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <p class="skill-cat-title font-serif">Research Areas</p>
+          <div class="skill-badges">
+            <span class="skill-badge skill-badge-accent">Economics of Education</span>
+            <span class="skill-badge skill-badge-accent">Public Policy</span>
+            <span class="skill-badge skill-badge-accent">Development Economics</span>
+            <span class="skill-badge">Human Development</span>
+            <span class="skill-badge">Political Economy</span>
+            <span class="skill-badge">Big Data Analysis</span>
+            <span class="skill-badge">SDG Localization</span>
+            <span class="skill-badge">Innovative Finance</span>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <p class="skill-cat-title font-serif">Languages</p>
+          <div>
+            <div class="lang-item"><span class="lang-name">Punjabi</span><span class="lang-level">Native</span></div>
+            <div class="lang-item"><span class="lang-name">English</span><span class="lang-level">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">Hindi</span><span class="lang-level">Fluent</span></div>
+            <div class="lang-item"><span class="lang-name">Urdu</span><span class="lang-level">Conversational</span></div>
+          </div>
+        </div>
+        <div class="skill-category reveal">
+          <p class="skill-cat-title font-serif">Professional Memberships</p>
+          <div class="membership-list">
+            <div class="membership-item"><span class="membership-role">Life Member</span><span>Comparative Education Society of India (CESI)</span></div>
+            <div class="membership-item"><span class="membership-role">Member</span><span>India Society of Labour Economics (ISLE)</span></div>
+            <div class="membership-item"><span class="membership-role">Core</span><span>Education, Development and Policy Research Group (EDPRg), CETE-TISS</span></div>
+            <div class="membership-item"><span class="membership-role">Core</span><span>Punjab Darshan: A Virtual Lecture Series</span></div>
+            <div class="membership-item"><span class="membership-role">Coord.</span><span>Researchers Society, Punjab</span></div>
+            <div class="membership-item"><span class="membership-role">Member</span><span>International Student Funding Network, UK</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ═══ -->
+  <section class="cta-section" id="contact">
+    <p class="cta-title font-serif">Ready to Collaborate?</p>
+    <p class="cta-subtitle">Research · Policy · Teaching · Consulting</p>
+    <div class="cta-buttons">
+      <a href="mailto:kamleshg841@gmail.com" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Send Email
+      </a>
+      <button onclick="window.print()" class="btn btn-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download CV
+      </button>
+      <a href="https://in.linkedin.com/in/kamlesh-goyal" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <p class="footer-text">&copy; 2025 Dr. Kamlesh Goyal · Tata Institute of Social Sciences, Mumbai · <a href="mailto:kamleshg841@gmail.com">kamleshg841@gmail.com</a></p>
+  </footer>
+
+  <!-- ═══ JAVASCRIPT ═══ -->
+  <script>
+    document.getElementById('mobileToggle').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+    document.querySelectorAll('.nav-link').forEach(function(link) {
+      link.addEventListener('click', function() { document.getElementById('navLinks').classList.remove('active'); });
+    });
+    function toggleAccordion(header) {
+      var item = header.parentElement;
+      var wasActive = item.classList.contains('active');
+      document.querySelectorAll('.accordion-item').forEach(function(el) { el.classList.remove('active'); });
+      if (!wasActive) { item.classList.add('active'); }
+    }
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+  </script>
+</body>
+</html>
